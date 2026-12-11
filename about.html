@@ -4,14 +4,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101114">
-    <meta name="description" content="Explore Jeyhun Eyvazov's story one level at a time, from school in Baku to electrical engineering, community work, and hobbies.">
-    <title>About | Jeyhun Eyvazov</title>
+    <meta name="description" content="Travel through Jeyhun Eyvazov's sky-island story, discovering his education, skills, languages, interests, and projects.">
+    <title>Sky Islands | Jeyhun Eyvazov</title>
     <link rel="icon" href="assets/images/pp.jpeg" type="image/jpeg">
     <link rel="stylesheet" href="assets/css/base.css">
     <link rel="stylesheet" href="assets/css/layout.css">
     <link rel="stylesheet" href="assets/css/about.css">
     <script src="assets/js/main.js" defer></script>
     <script src="assets/js/about-data.js" defer></script>
+    <script src="assets/js/about-physics.js" defer></script>
+    <script src="assets/js/about-renderer.js" defer></script>
+    <script src="assets/js/about-audio.js" defer></script>
+    <script src="assets/js/about-storage.js" defer></script>
+    <script src="assets/js/about-ui.js" defer></script>
+    <script src="assets/js/about-loop.js" defer></script>
     <script src="assets/js/about-game.js" defer></script>
   </head>
   <body>
@@ -34,106 +40,172 @@
     <main class="page-main about-main" id="main-content">
       <section class="about-heading" aria-labelledby="about-title">
         <div>
-          <p class="about-eyebrow">MY STORY <span>·</span> FIVE LEVELS</p>
-          <h1 id="about-title">About me</h1>
-          <p class="about-lede">Move through five small challenges and my profile fills in as I go.</p>
+          <p class="about-eyebrow">A PERSONAL PLATFORM ADVENTURE</p>
+          <h1 id="about-title">Ceyhun's Sky Islands:<span>Jump Through My Story</span></h1>
+          <p class="about-lede">Jump through my story, from a Baku night sky to a new horizon.</p>
         </div>
-        <button class="profile-toggle" id="profile-toggle" type="button" aria-controls="game-experience plain-profile" aria-expanded="false" hidden>
-          Skip game / show full profile
-        </button>
-      </section>
-
-      <section class="game-experience" id="game-experience" aria-label="Five-level profile journey" hidden>
-        <section class="game-hud" aria-label="Game progress">
-          <div class="hud-top">
-            <div class="hud-heading">
-              <div>
-                <p class="card-eyebrow">PLAYER JOURNEY</p>
-                <h2 id="hud-level-title">Level 1 of 5 · Origins</h2>
-                <p class="hud-subtitle" id="hud-level-subtitle">The red certificate</p>
-              </div>
-            </div>
-            <button class="restart-button" id="restart-game" type="button">Restart</button>
-          </div>
-
-          <div class="xp-heading">
-            <span>Experience</span>
-            <span id="xp-count">0 / 100 XP</span>
-          </div>
-          <div class="xp-track" id="xp-track" role="progressbar" aria-label="Journey experience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <span class="xp-fill" id="xp-fill"></span>
-          </div>
-
-          <div class="journey-rail">
-            <ol class="journey-path" id="journey-path" aria-label="Five-level progress path"></ol>
-            <div class="player-marker" id="player-marker" aria-hidden="true">
-              <img src="assets/images/pp.jpeg" alt="" width="56" height="56">
-            </div>
-          </div>
-        </section>
-
-        <div class="adventure-grid">
-          <section class="level-card" id="level-stage" aria-labelledby="stage-title">
-            <div class="challenge-content" id="challenge-content"></div>
-            <p class="level-feedback" id="level-feedback" role="status" aria-live="polite"></p>
-          </section>
-
-          <aside class="profile-panel" aria-labelledby="profile-panel-title">
-            <div class="profile-panel-heading">
-              <div>
-                <p class="card-eyebrow">UNLOCKED SO FAR</p>
-                <h2 id="profile-panel-title">My profile</h2>
-              </div>
-              <span class="profile-count" id="profile-count">0 / 5</span>
-            </div>
-            <p class="profile-panel-note">Each completed level adds another piece of my story here.</p>
-            <div class="profile-reveals" id="profile-reveals" aria-live="polite" aria-relevant="additions">
-              <p class="profile-empty">Finish Origins to reveal the first piece.</p>
-            </div>
-          </aside>
-        </div>
-
-        <div class="completion-screen" id="completion-screen" hidden>
-          <p class="card-eyebrow">JOURNEY COMPLETE</p>
-          <h2 id="completion-title" tabindex="-1">Profile Complete!</h2>
-          <p>I made it through all five levels. Thanks for playing through my story.</p>
-          <p class="final-xp" id="final-xp">100 / 100 XP</p>
-          <div class="completion-actions">
-            <a class="action-button action-button-primary" href="index.html">Home</a>
-            <a class="action-button" href="projects.html">Projects</a>
-          </div>
-        </div>
-        <div class="confetti-container" id="confetti-container" aria-hidden="true"></div>
-        <p class="storage-notice" id="storage-notice" role="status" aria-live="polite" hidden></p>
-      </section>
-
-      <section class="plain-profile" id="plain-profile" aria-labelledby="plain-title">
-        <p class="about-eyebrow">THE SHORT VERSION</p>
-        <h2 id="plain-title" tabindex="-1">My profile</h2>
-        <div class="plain-profile-grid">
-          <article class="plain-card">
-            <h3>Origins</h3>
-            <p>I went to School No. 94 in Baku and graduated with an honors diploma, the red certificate.</p>
-          </article>
-          <article class="plain-card">
-            <h3>University</h3>
-            <p>I scored 666.3 on the national university entrance exam (DIM). I am studying Electrical Engineering at ADA University.</p>
-          </article>
-          <article class="plain-card">
-            <h3>Skills and projects</h3>
-            <p>I am a beginner in Python and use Excel at an intermediate level. I have worked with logic gates and LEGO robotics.</p>
-          </article>
-          <article class="plain-card">
-            <h3>Community</h3>
-            <p>I am a member of the Azerbaijan Engineers Union and take part in internships and volunteering. Through Hour of AI, I taught kids the basics of coding.</p>
-          </article>
-          <article class="plain-card">
-            <h3>Free time</h3>
-            <p>I play football and enjoy video games.</p>
-          </article>
+        <div class="heading-actions">
+          <button class="secondary-button" id="quick-view-button" type="button">Quick View</button>
+          <button class="secondary-button" id="how-to-button" type="button">How to play</button>
         </div>
       </section>
+
+      <section class="sky-game" id="sky-game" aria-label="Ceyhun's Sky Islands platform game">
+        <div class="game-toolbar">
+          <div class="game-stats">
+            <div class="game-level">
+              <span class="stat-label">EXPLORATION</span>
+              <strong id="exploration-count">0 / 5 islands</strong>
+            </div>
+            <div class="progress-track" role="progressbar" id="exploration-progress" aria-label="Islands discovered" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+              <span id="exploration-fill"></span>
+            </div>
+            <div class="star-count" aria-label="Collected stars">
+              <span aria-hidden="true">✦</span>
+              <strong id="star-count">0 / 10</strong>
+            </div>
+          </div>
+          <div class="game-actions" aria-label="Game controls">
+            <button class="icon-button" id="pause-button" type="button" aria-label="Pause game" title="Pause (Escape)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z"></path></svg>
+            </button>
+            <button class="icon-button" id="achievements-button" type="button" aria-label="View achievements" title="Achievements">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0V3Zm5 10v5m-4 3h8m-7-3h6M7 5H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"></path></svg>
+            </button>
+            <button class="icon-button" id="sound-button" type="button" aria-label="Turn sound on" aria-pressed="false" title="Sound off">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm12-2a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14"></path></svg>
+            </button>
+            <button class="icon-button" id="fullscreen-button" type="button" aria-label="Enter fullscreen" title="Fullscreen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <ol class="island-path" id="island-path" aria-label="Island discovery path"></ol>
+
+        <div class="game-window" id="game-window">
+          <canvas id="sky-canvas" width="960" height="540" tabindex="0" aria-label="Platform game. Use arrow keys or A and D to move, Space or W to jump, Shift to dash, and E to open a landmark." role="img"></canvas>
+          <div class="game-prompt" id="game-prompt" aria-live="polite" hidden>
+            <span>Press <kbd>E</kbd> / Tap to open</span>
+          </div>
+          <div class="game-toast" id="game-toast" role="status" aria-live="polite" hidden></div>
+          <div class="minimap" aria-label="Island map">
+            <span class="minimap-label">MAP</span>
+            <div class="minimap-track" id="minimap-track">
+              <span class="minimap-player" id="minimap-player" role="img" aria-label="Player location"></span>
+            </div>
+          </div>
+          <div class="touch-controls" aria-label="Touch movement controls">
+            <div class="touch-move">
+              <button type="button" class="touch-button" data-control="left" aria-label="Move left">←</button>
+              <button type="button" class="touch-button" data-control="right" aria-label="Move right">→</button>
+            </div>
+            <div class="touch-actions">
+              <button type="button" class="touch-button touch-interact" data-control="interact" aria-label="Interact">E</button>
+              <button type="button" class="touch-button touch-jump" data-control="jump" aria-label="Jump">Jump</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-footer">
+          <p class="controls-hint">Move <kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd> <span>·</span> Jump <kbd>Space</kbd>/<kbd>W</kbd> <span>·</span> Dash <kbd>Shift</kbd> <span>·</span> Interact <kbd>E</kbd></p>
+          <button class="text-button" id="reset-game-button" type="button">Reset game</button>
+        </div>
+      </section>
+
+      <section class="quick-profile" id="quick-profile" aria-labelledby="quick-profile-title" hidden>
+        <div class="quick-profile-heading">
+          <div>
+            <p class="about-eyebrow">THE COMPLETE STORY</p>
+            <h2 id="quick-profile-title">A little about me</h2>
+          </div>
+          <button class="secondary-button" id="back-to-game-button" type="button">Back to game</button>
+        </div>
+        <div class="quick-profile-grid" id="quick-profile-grid"></div>
+      </section>
+
+      <p class="sr-only" id="game-announcer" aria-live="polite" aria-atomic="true"></p>
     </main>
+
+    <dialog class="game-dialog" id="landmark-dialog" aria-labelledby="landmark-title">
+      <div class="dialog-shell">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close landmark">×</button>
+        <div class="dialog-profile">
+          <img src="assets/images/pp.jpeg" alt="Jeyhun Eyvazov" width="56" height="56">
+          <div>
+            <p class="about-eyebrow">A CHAPTER OF MY STORY</p>
+            <h2 id="landmark-title"></h2>
+          </div>
+        </div>
+        <div class="landmark-content" id="landmark-content"></div>
+      </div>
+    </dialog>
+
+    <dialog class="game-dialog" id="how-to-dialog" aria-labelledby="how-to-title">
+      <div class="dialog-shell">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close instructions">×</button>
+        <p class="about-eyebrow">QUICK FIELD GUIDE</p>
+        <h2 id="how-to-title">How to play</h2>
+        <ul class="instruction-list">
+          <li><strong>Move:</strong> A/D or the left and right arrow keys.</li>
+          <li><strong>Jump:</strong> Space, W, or Up. You can jump twice before landing.</li>
+          <li><strong>Dash:</strong> Shift for a quick burst in the direction you face.</li>
+          <li><strong>Explore:</strong> Stand near a landmark, then press E or tap the on-screen button.</li>
+          <li><strong>Touch:</strong> Use the on-screen arrows and Jump button.</li>
+          <li><strong>Secret:</strong> Bounce from the spring cloud to find the high path.</li>
+        </ul>
+        <button class="primary-button" type="button" data-close-dialog>Let's go</button>
+      </div>
+    </dialog>
+
+    <dialog class="game-dialog" id="pause-dialog" aria-labelledby="pause-title">
+      <div class="dialog-shell">
+        <p class="about-eyebrow">TAKE A BREATHER</p>
+        <h2 id="pause-title">Game paused</h2>
+        <div class="dialog-actions">
+          <button class="primary-button" id="resume-button" type="button">Resume</button>
+          <button class="secondary-button" id="pause-how-to-button" type="button">How to play</button>
+          <button class="secondary-button" id="pause-sound-button" type="button" aria-pressed="false">Sound off</button>
+          <button class="secondary-button" id="pause-quick-view-button" type="button">Quick View</button>
+          <button class="danger-button" id="pause-reset-button" type="button">Reset progress</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="game-dialog" id="achievements-dialog" aria-labelledby="achievements-title">
+      <div class="dialog-shell">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close achievements">×</button>
+        <p class="about-eyebrow">MILESTONES</p>
+        <h2 id="achievements-title">Achievements</h2>
+        <ul class="achievement-list" id="achievement-list"></ul>
+      </div>
+    </dialog>
+
+    <dialog class="game-dialog" id="reset-dialog" aria-labelledby="reset-title">
+      <div class="dialog-shell">
+        <p class="about-eyebrow">START FRESH</p>
+        <h2 id="reset-title">Reset your journey?</h2>
+        <p>Your discoveries, stars, and achievements on this device will be cleared.</p>
+        <div class="dialog-actions dialog-actions-inline">
+          <button class="danger-button" id="confirm-reset-button" type="button">Reset progress</button>
+          <button class="secondary-button" type="button" data-close-dialog>Keep playing</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="game-dialog completion-dialog" id="completion-dialog" aria-labelledby="completion-title">
+      <div class="dialog-shell">
+        <p class="about-eyebrow">THE SKY IS YOURS</p>
+        <h2 id="completion-title">Journey Complete</h2>
+        <p>I made it across every island. Thanks for taking the time to explore my story.</p>
+        <p class="completion-stars" id="completion-stars"></p>
+        <div class="dialog-actions dialog-actions-inline">
+          <a class="primary-button" href="projects.html">Explore Projects</a>
+          <a class="secondary-button" href="index.html">Home</a>
+          <button class="secondary-button" id="completion-close-button" type="button">Keep exploring</button>
+        </div>
+      </div>
+    </dialog>
 
     <footer class="site-footer">
       <p class="footer-copy">&copy; 2026 Jeyhun Eyvazov</p>
