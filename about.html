@@ -4,13 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101114">
-    <meta name="description" content="Get to know Jeyhun Eyvazov through his education, self-rated stats, activities, achievements, skills, and interests.">
+    <meta name="description" content="Explore Jeyhun Eyvazov's story one level at a time, from school in Baku to electrical engineering, community work, and hobbies.">
     <title>About | Jeyhun Eyvazov</title>
     <link rel="icon" href="assets/images/pp.jpeg" type="image/jpeg">
     <link rel="stylesheet" href="assets/css/base.css">
     <link rel="stylesheet" href="assets/css/layout.css">
     <link rel="stylesheet" href="assets/css/about.css">
     <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/about-data.js" defer></script>
     <script src="assets/js/about-game.js" defer></script>
   </head>
   <body>
@@ -29,150 +30,111 @@
         </ul>
       </nav>
     </header>
+
     <main class="page-main about-main" id="main-content">
       <section class="about-heading" aria-labelledby="about-title">
         <div>
-          <p class="about-eyebrow">PLAYER DOSSIER <span>·</span> SAVE FILE 001</p>
+          <p class="about-eyebrow">MY STORY <span>·</span> FIVE LEVELS</p>
           <h1 id="about-title">About me</h1>
-          <p class="about-lede">A character profile built from classes, side quests, and things I like making.</p>
+          <p class="about-lede">Move through five small challenges and my profile fills in as I go.</p>
         </div>
-        <button class="experience-toggle" id="experience-toggle" type="button" aria-controls="game-experience plain-profile" aria-expanded="false" hidden>
-          Skip game / show plain view
+        <button class="profile-toggle" id="profile-toggle" type="button" aria-controls="game-experience plain-profile" aria-expanded="false" hidden>
+          Skip game / show full profile
         </button>
       </section>
 
-      <section class="game-experience" id="game-experience" aria-label="Interactive character profile" hidden>
-        <div class="profile-overview">
-          <article class="character-card" aria-labelledby="character-name">
-            <div class="character-heading">
-              <img class="character-photo" src="assets/images/pp.jpeg" alt="Portrait of Jeyhun Eyvazov" width="160" height="160">
+      <section class="game-experience" id="game-experience" aria-label="Five-level profile journey" hidden>
+        <section class="game-hud" aria-label="Game progress">
+          <div class="hud-top">
+            <div class="hud-heading">
               <div>
-                <p class="card-eyebrow">CURRENT CHARACTER</p>
-                <h2 id="character-name">Jeyhun Eyvazov</h2>
-                <p class="character-class">Electrical Engineering · ADA University</p>
+                <p class="card-eyebrow">PLAYER JOURNEY</p>
+                <h2 id="hud-level-title">Level 1 of 5 · Origins</h2>
+                <p class="hud-subtitle" id="hud-level-subtitle">The red certificate</p>
               </div>
             </div>
-            <div class="character-level">
-              <span class="level-label">Level</span>
-              <strong id="character-level">1 <span>· First year</span></strong>
-            </div>
-            <div class="xp-heading">
-              <span>Profile XP</span>
-              <span id="xp-count">0 / 100 XP</span>
-            </div>
-            <div class="xp-track" id="xp-track" role="progressbar" aria-label="Profile experience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-              <span class="xp-fill" id="xp-fill"></span>
-            </div>
-            <p class="character-note">Five checkpoints. Twenty XP each. Your profile, your pace.</p>
-          </article>
+            <button class="restart-button" id="restart-game" type="button">Restart</button>
+          </div>
 
-          <section class="stats-card" aria-labelledby="stats-title">
-            <div class="section-heading compact-heading">
-              <div>
-                <p class="card-eyebrow">LOADOUT READOUT</p>
-                <h2 id="stats-title">Character stats</h2>
-              </div>
-              <span class="stats-mark" aria-hidden="true">✳</span>
+          <div class="xp-heading">
+            <span>Experience</span>
+            <span id="xp-count">0 / 100 XP</span>
+          </div>
+          <div class="xp-track" id="xp-track" role="progressbar" aria-label="Journey experience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="xp-fill" id="xp-fill"></span>
+          </div>
+
+          <div class="journey-rail">
+            <ol class="journey-path" id="journey-path" aria-label="Five-level progress path"></ol>
+            <div class="player-marker" id="player-marker" aria-hidden="true">
+              <img src="assets/images/pp.jpeg" alt="" width="56" height="56">
             </div>
-            <p class="section-note">A self-rated snapshot, not a leaderboard.</p>
-            <div class="stat-list" id="stat-list"></div>
+          </div>
+        </section>
+
+        <div class="adventure-grid">
+          <section class="level-card" id="level-stage" aria-labelledby="stage-title">
+            <div class="challenge-content" id="challenge-content"></div>
+            <p class="level-feedback" id="level-feedback" role="status" aria-live="polite"></p>
           </section>
+
+          <aside class="profile-panel" aria-labelledby="profile-panel-title">
+            <div class="profile-panel-heading">
+              <div>
+                <p class="card-eyebrow">UNLOCKED SO FAR</p>
+                <h2 id="profile-panel-title">My profile</h2>
+              </div>
+              <span class="profile-count" id="profile-count">0 / 5</span>
+            </div>
+            <p class="profile-panel-note">Each completed level adds another piece of my story here.</p>
+            <div class="profile-reveals" id="profile-reveals" aria-live="polite" aria-relevant="additions">
+              <p class="profile-empty">Finish Origins to reveal the first piece.</p>
+            </div>
+          </aside>
         </div>
 
-        <section class="quest-section" aria-labelledby="quest-title">
-          <div class="section-heading">
-            <div>
-              <p class="card-eyebrow">FIELD NOTES · 05 CHECKPOINTS</p>
-              <h2 id="quest-title">Quest map</h2>
-            </div>
-            <p class="section-note quest-instructions" id="quest-help">
-              Choose a marker to reveal its notes and earn XP. Use arrow keys to travel the path, then press Enter.
-            </p>
+        <div class="completion-screen" id="completion-screen" hidden>
+          <p class="card-eyebrow">JOURNEY COMPLETE</p>
+          <h2 id="completion-title" tabindex="-1">Profile Complete!</h2>
+          <p>I made it through all five levels. Thanks for playing through my story.</p>
+          <p class="final-xp" id="final-xp">100 / 100 XP</p>
+          <div class="completion-actions">
+            <a class="action-button action-button-primary" href="index.html">Home</a>
+            <a class="action-button" href="projects.html">Projects</a>
           </div>
-          <div class="quest-map-shell">
-            <ol class="quest-path" id="quest-map" aria-label="Profile quests" aria-describedby="quest-help"></ol>
-            <section class="quest-details" id="quest-details" aria-live="polite" aria-atomic="true" aria-labelledby="quest-details-title">
-              <div class="quest-details-heading">
-                <div>
-                  <p class="card-eyebrow" id="quest-details-status">QUEST CONSOLE</p>
-                  <h3 id="quest-details-title">Pick a checkpoint</h3>
-                </div>
-                <span class="quest-details-glyph" aria-hidden="true">⌖</span>
-              </div>
-              <div class="quest-details-content" id="quest-details-content">
-                <p>Education, skills, activities, achievements, and the stuff I do for fun. Choose a node to open a file.</p>
-              </div>
-            </section>
-          </div>
-          <div class="completion-badge" id="completion-badge" role="status" aria-live="polite" hidden></div>
-          <div class="confetti-container" id="confetti-container" aria-hidden="true"></div>
-        </section>
-
-        <section class="inventory-section" aria-labelledby="inventory-title">
-          <div class="section-heading">
-            <div>
-              <p class="card-eyebrow">CARRY ITEMS · HOVER OR FOCUS FOR DETAILS</p>
-              <h2 id="inventory-title">Inventory</h2>
-            </div>
-            <p class="section-note">Tools in the bag, interests in the queue.</p>
-          </div>
-          <ul class="inventory-grid" id="inventory-grid"></ul>
-        </section>
+        </div>
+        <div class="confetti-container" id="confetti-container" aria-hidden="true"></div>
+        <p class="storage-notice" id="storage-notice" role="status" aria-live="polite" hidden></p>
       </section>
 
       <section class="plain-profile" id="plain-profile" aria-labelledby="plain-title">
-        <h2 id="plain-title">Profile details</h2>
+        <p class="about-eyebrow">THE SHORT VERSION</p>
+        <h2 id="plain-title" tabindex="-1">My profile</h2>
         <div class="plain-profile-grid">
           <article class="plain-card">
-            <h3>Education</h3>
-            <ul>
-              <li>First-year Electrical Engineering student at ADA University, Baku</li>
-              <li>School No. 94, Baku</li>
-              <li>Taking SITE 1101 this semester</li>
-            </ul>
+            <h3>Origins</h3>
+            <p>I went to School No. 94 in Baku and graduated with an honors diploma, the red certificate.</p>
           </article>
           <article class="plain-card">
-            <h3>Skills &amp; tools</h3>
-            <ul>
-              <li>Python — beginner</li>
-              <li>Microsoft Excel — intermediate</li>
-              <li>HTML, CSS, and vanilla JavaScript — used for this portfolio</li>
-            </ul>
+            <h3>University</h3>
+            <p>I scored 666.3 on the national university entrance exam (DIM). I am studying Electrical Engineering at ADA University.</p>
           </article>
           <article class="plain-card">
-            <h3>Activities</h3>
-            <ul>
-              <li>Member of the Azerbaijan Engineers Union</li>
-              <li>Taking part in its internships and volunteering activities</li>
-            </ul>
+            <h3>Skills and projects</h3>
+            <p>I am a beginner in Python and use Excel at an intermediate level. I have worked with logic gates and LEGO robotics.</p>
           </article>
           <article class="plain-card">
-            <h3>Achievements</h3>
-            <ul>
-              <li>Scored 666.3 out of 700 on the national university entrance exam (DIM)</li>
-              <li>Graduated 11th grade with an honors diploma (red certificate)</li>
-            </ul>
+            <h3>Community</h3>
+            <p>I am a member of the Azerbaijan Engineers Union and take part in internships and volunteering. Through Hour of AI, I taught kids the basics of coding.</p>
           </article>
           <article class="plain-card">
-            <h3>Hobbies &amp; interests</h3>
-            <ul>
-              <li>Football and video games</li>
-              <li>Electronics, circuits, and robotics</li>
-              <li>Building things that actually work</li>
-            </ul>
-          </article>
-          <article class="plain-card">
-            <h3>Self-rated stats</h3>
-            <ul>
-              <li>Programming — 40%</li>
-              <li>Problem Solving — 75%</li>
-              <li>Teamwork — 85%</li>
-              <li>Creativity — 70%</li>
-            </ul>
+            <h3>Free time</h3>
+            <p>I play football and enjoy video games.</p>
           </article>
         </div>
       </section>
     </main>
+
     <footer class="site-footer">
       <p class="footer-copy">&copy; 2026 Jeyhun Eyvazov</p>
       <div class="footer-socials" aria-label="Social links">

@@ -7,7 +7,7 @@ A responsive personal portfolio introducing Jeyhun, sharing an interactive profi
 ## Pages and features
 
 - **Home (`index.html`)** — Profile introduction, animated typing subtitle, portrait, and links to the About and Projects pages.
-- **About (`about.html`)** — An RPG-inspired character profile with animated stats, an XP bar, and a clickable quest map covering education, skills, activities, achievements, and hobbies. Unlock quests to earn XP; completing them reveals a badge and confetti. Includes an inventory with tooltips, keyboard controls, and a plain-view accessibility option.
+- **About (`about.html`)** — A five-level journey that reveals my profile as I advance: open a door, answer a quiz, solve three logic-gate puzzles, collect timed knowledge orbs, and take penalty shots. Progress and XP are saved in the browser. Includes locked level nodes, a growing profile panel, confetti on completion, keyboard-friendly controls, and a full-profile option.
 - **Projects (`projects.html`)** — Responsive project cards with tag filters. Video modals load YouTube embeds only when opened and remove them when closed.
 
 All pages share a responsive navigation bar and footer.
@@ -30,6 +30,7 @@ All pages share a responsive navigation bar and footer.
     |   `-- projects.css
     |-- js/
     |   |-- main.js
+    |   |-- about-data.js
     |   |-- about-game.js
     |   |-- projects-data.js
     |   `-- projects.js
