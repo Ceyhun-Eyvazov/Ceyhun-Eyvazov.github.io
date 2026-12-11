@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="assets/css/layout.css">
     <link rel="stylesheet" href="assets/css/projects.css">
     <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/projects-data.js" defer></script>
+    <script src="assets/js/projects.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -26,7 +28,47 @@
         </ul>
       </nav>
     </header>
-    <main class="page-main projects-main" id="main-content"></main>
+    <main class="page-main projects-main" id="main-content">
+      <section class="projects-heading" aria-labelledby="projects-title">
+        <p class="projects-eyebrow">PROJECT ARCHIVE <span>·</span> BUILT, TESTED, LEARNED</p>
+        <h1 id="projects-title">Projects</h1>
+        <p class="projects-lede">
+          A few things I’ve worked on with other people, from logic circuits to a LEGO robot that follows a line.
+        </p>
+      </section>
+
+      <section class="projects-library" aria-labelledby="project-library-title">
+        <div class="projects-library-heading">
+          <div>
+            <p class="projects-eyebrow">SELECT A CATEGORY</p>
+            <h2 id="project-library-title">Project library</h2>
+          </div>
+          <span class="project-count" id="project-count" aria-live="polite"></span>
+        </div>
+        <div class="project-filters" id="project-filters" role="group" aria-label="Filter projects by tag"></div>
+        <div class="project-grid" id="project-grid" aria-live="polite"></div>
+        <noscript>
+          <p class="no-projects">Enable JavaScript to browse project cards and play their videos.</p>
+        </noscript>
+      </section>
+    </main>
+
+    <dialog class="video-dialog" id="video-dialog" aria-labelledby="video-dialog-title">
+      <div class="video-dialog-content">
+        <div class="video-dialog-heading">
+          <div>
+            <p class="projects-eyebrow">PROJECT VIDEO</p>
+            <h2 id="video-dialog-title">Project video</h2>
+          </div>
+          <button class="video-dialog-close" id="video-dialog-close" type="button" aria-label="Close video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+              <path d="m6 6 12 12M18 6 6 18"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="video-frame" id="video-frame"></div>
+      </div>
+    </dialog>
     <footer class="site-footer">
       <p class="footer-copy">&copy; 2026 Jeyhun Eyvazov</p>
       <div class="footer-socials" aria-label="Social links">
