@@ -1,0 +1,57 @@
+:root {
+  color-scheme: dark;
+  --color-background: #101114;
+  --color-surface: #191b20;
+  --color-text: #f2f1ed;
+  --color-muted: #a1a3aa;
+  --color-accent: #c2f970;
+  --color-border: #2d3037;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-display: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
