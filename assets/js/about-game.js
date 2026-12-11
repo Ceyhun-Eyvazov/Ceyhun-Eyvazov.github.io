@@ -276,7 +276,6 @@ function renderInventory() {
     card.tabIndex = 0;
     card.setAttribute("role", "img");
     card.setAttribute("aria-label", `${item.name}: ${item.tooltip}`);
-    card.dataset.tooltip = item.tooltip;
 
     const icon = document.createElement("span");
     icon.className = "inventory-icon";
