@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="assets/css/layout.css">
     <link rel="stylesheet" href="assets/css/about.css">
     <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/about-game.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -26,7 +27,150 @@
         </ul>
       </nav>
     </header>
-    <main class="page-main about-main" id="main-content"></main>
+    <main class="page-main about-main" id="main-content">
+      <section class="about-heading" aria-labelledby="about-title">
+        <div>
+          <p class="about-eyebrow">PLAYER DOSSIER <span>·</span> SAVE FILE 001</p>
+          <h1 id="about-title">About me</h1>
+          <p class="about-lede">A character profile built from classes, side quests, and things I like making.</p>
+        </div>
+        <button class="experience-toggle" id="experience-toggle" type="button" aria-controls="game-experience plain-profile" aria-expanded="false" hidden>
+          Skip game / show plain view
+        </button>
+      </section>
+
+      <section class="game-experience" id="game-experience" aria-label="Interactive character profile" hidden>
+        <div class="profile-overview">
+          <article class="character-card" aria-labelledby="character-name">
+            <div class="character-heading">
+              <img class="character-photo" src="assets/images/pp.jpeg" alt="Portrait of Jeyhun Eyvazov" width="160" height="160">
+              <div>
+                <p class="card-eyebrow">CURRENT CHARACTER</p>
+                <h2 id="character-name">Jeyhun Eyvazov</h2>
+                <p class="character-class">Electrical Engineering · ADA University</p>
+              </div>
+            </div>
+            <div class="character-level">
+              <span class="level-label">Level</span>
+              <strong id="character-level">1 <span>· First year</span></strong>
+            </div>
+            <div class="xp-heading">
+              <span>Profile XP</span>
+              <span id="xp-count">0 / 100 XP</span>
+            </div>
+            <div class="xp-track" id="xp-track" role="progressbar" aria-label="Profile experience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="xp-fill" id="xp-fill"></span>
+            </div>
+            <p class="character-note">Five checkpoints. Twenty XP each. Your profile, your pace.</p>
+          </article>
+
+          <section class="stats-card" aria-labelledby="stats-title">
+            <div class="section-heading compact-heading">
+              <div>
+                <p class="card-eyebrow">LOADOUT READOUT</p>
+                <h2 id="stats-title">Character stats</h2>
+              </div>
+              <span class="stats-mark" aria-hidden="true">✳</span>
+            </div>
+            <p class="section-note">A self-rated snapshot, not a leaderboard.</p>
+            <div class="stat-list" id="stat-list"></div>
+          </section>
+        </div>
+
+        <section class="quest-section" aria-labelledby="quest-title">
+          <div class="section-heading">
+            <div>
+              <p class="card-eyebrow">FIELD NOTES · 05 CHECKPOINTS</p>
+              <h2 id="quest-title">Quest map</h2>
+            </div>
+            <p class="section-note quest-instructions" id="quest-help">
+              Choose a marker to reveal its notes and earn XP. Use arrow keys to travel the path, then press Enter.
+            </p>
+          </div>
+          <div class="quest-map-shell">
+            <ol class="quest-path" id="quest-map" aria-label="Profile quests" aria-describedby="quest-help"></ol>
+            <section class="quest-details" id="quest-details" aria-live="polite" aria-atomic="true" aria-labelledby="quest-details-title">
+              <div class="quest-details-heading">
+                <div>
+                  <p class="card-eyebrow" id="quest-details-status">QUEST CONSOLE</p>
+                  <h3 id="quest-details-title">Pick a checkpoint</h3>
+                </div>
+                <span class="quest-details-glyph" aria-hidden="true">⌖</span>
+              </div>
+              <div class="quest-details-content" id="quest-details-content">
+                <p>Education, skills, activities, achievements, and the stuff I do for fun. Choose a node to open a file.</p>
+              </div>
+            </section>
+          </div>
+          <div class="completion-badge" id="completion-badge" role="status" aria-live="polite" hidden></div>
+          <div class="confetti-container" id="confetti-container" aria-hidden="true"></div>
+        </section>
+
+        <section class="inventory-section" aria-labelledby="inventory-title">
+          <div class="section-heading">
+            <div>
+              <p class="card-eyebrow">CARRY ITEMS · HOVER OR FOCUS FOR DETAILS</p>
+              <h2 id="inventory-title">Inventory</h2>
+            </div>
+            <p class="section-note">Tools in the bag, interests in the queue.</p>
+          </div>
+          <ul class="inventory-grid" id="inventory-grid"></ul>
+        </section>
+      </section>
+
+      <section class="plain-profile" id="plain-profile" aria-labelledby="plain-title">
+        <h2 id="plain-title">Profile details</h2>
+        <div class="plain-profile-grid">
+          <article class="plain-card">
+            <h3>Education</h3>
+            <ul>
+              <li>First-year Electrical Engineering student at ADA University, Baku</li>
+              <li>School No. 94, Baku</li>
+              <li>Taking SITE 1101 this semester</li>
+            </ul>
+          </article>
+          <article class="plain-card">
+            <h3>Skills &amp; tools</h3>
+            <ul>
+              <li>Python — beginner</li>
+              <li>Microsoft Excel — intermediate</li>
+              <li>HTML, CSS, and vanilla JavaScript — used for this portfolio</li>
+            </ul>
+          </article>
+          <article class="plain-card">
+            <h3>Activities</h3>
+            <ul>
+              <li>Member of the Azerbaijan Engineers Union</li>
+              <li>Taking part in its internships and volunteering activities</li>
+            </ul>
+          </article>
+          <article class="plain-card">
+            <h3>Achievements</h3>
+            <ul>
+              <li>Scored 666.3 out of 700 on the national university entrance exam (DIM)</li>
+              <li>Graduated 11th grade with an honors diploma (red certificate)</li>
+            </ul>
+          </article>
+          <article class="plain-card">
+            <h3>Hobbies &amp; interests</h3>
+            <ul>
+              <li>Football and video games</li>
+              <li>Electronics, circuits, and robotics</li>
+              <li>Building things that actually work</li>
+            </ul>
+          </article>
+          <article class="plain-card">
+            <h3>Self-rated stats</h3>
+            <ul>
+              <li>Programming — 40%</li>
+              <li>Problem Solving — 75%</li>
+              <li>Teamwork — 85%</li>
+              <li>Creativity — 70%</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
     <footer class="site-footer">
       <p class="footer-copy">&copy; 2026 Jeyhun Eyvazov</p>
       <div class="footer-socials" aria-label="Social links">
