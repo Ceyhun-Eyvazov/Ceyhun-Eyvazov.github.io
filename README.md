@@ -1,14 +1,58 @@
-# Personal Portfolio
+# Jeyhun Eyvazov - Personal Portfolio
 
-A static portfolio website built with HTML, CSS, and vanilla JavaScript for GitHub Pages.
+A responsive personal portfolio introducing Jeyhun, sharing an interactive profile, and showcasing projects. The static site is designed for GitHub Pages and uses no frameworks.
 
-## Structure
+**Live site:** [https://Ceyhun-Eyvazov.github.io](https://Ceyhun-Eyvazov.github.io)
 
-- `index.html`, `about.html`, `projects.html` — site pages
-- `assets/css/` — shared base and layout styles, plus page-specific styles
-- `assets/js/main.js` — shared site behavior
-- `assets/js/about-game.js` — interactive About page profile
-- `assets/js/projects-data.js`, `assets/js/projects.js` — project data and Projects page behavior
-- `assets/images/` — site images
+## Pages and features
 
-Open `index.html` in a browser to preview the site.
+- **Home (`index.html`)** — Profile introduction, animated typing subtitle, portrait, and links to the About and Projects pages.
+- **About (`about.html`)** — An RPG-inspired character profile with animated stats, an XP bar, and a clickable quest map covering education, skills, activities, achievements, and hobbies. Unlock quests to earn XP; completing them reveals a badge and confetti. Includes an inventory with tooltips, keyboard controls, and a plain-view accessibility option.
+- **Projects (`projects.html`)** — Responsive project cards with tag filters. Video modals load YouTube embeds only when opened and remove them when closed.
+
+All pages share a responsive navigation bar and footer.
+
+## Project structure
+
+```text
+.
+|-- index.html
+|-- about.html
+|-- projects.html
+|-- README.md
+|-- .gitignore
+`-- assets/
+    |-- css/
+    |   |-- base.css
+    |   |-- layout.css
+    |   |-- home.css
+    |   |-- about.css
+    |   `-- projects.css
+    |-- js/
+    |   |-- main.js
+    |   |-- about-game.js
+    |   |-- projects-data.js
+    |   `-- projects.js
+    `-- images/
+        |-- pp.jpeg
+        `-- .gitkeep
+```
+
+## Technologies
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- GitHub Pages for hosting
+
+## Run locally
+
+1. Open this project folder in Visual Studio Code.
+2. Install the **Live Server** extension if it is not already installed.
+3. Right-click `index.html` and select **Open with Live Server**.
+
+Live Server opens the site in your browser and refreshes it as you edit files. No package installation or build step is required.
+
+## Coursework note
+
+This portfolio was built with assistance from an AI agent for the SITE 1101 course.
